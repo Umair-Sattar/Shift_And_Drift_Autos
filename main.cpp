@@ -50,6 +50,14 @@ void clearScreen() {
 #endif
 }
 
+void setConsoleColor(unsigned short color) {
+#ifdef _WIN32
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+#else
+    (void)color;
+#endif
+}
+
 void pauseScreen() {
     std::string ignored;
     std::cout << "\nPress Enter to continue...";
@@ -58,10 +66,12 @@ void pauseScreen() {
 
 void showWelcome() {
     clearScreen();
+    setConsoleColor(11);
     std::cout << "========================================\n"
                  "       SHIFT AND DRIFT AUTOS\n"
                  "          Drive Beyond Thinking\n"
                  "========================================\n";
+    setConsoleColor(7);
 #ifdef _WIN32
     Sleep(500);
 #endif
